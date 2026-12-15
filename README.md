@@ -12,12 +12,12 @@ I plan to use three arrays to store the names, IDs, and GPAs from student.txt. I
 
 | Program and test | Values used | Expected results | Actual results | Match or correction |
 |---|---|---|---|---|
-| Assigned records | Original five assigned records | Alex, Brian, John, Maria, Zoe with correct IDs and GPAs | Alex, Brian, John, Maria, Zoe with correct IDs and GPAs | Match |
-| Already sorted records | Original records in alphabetical order | Same order and pairings | Same order and pairings | Match |
-| Reverse-ordered records | Original records in reverse order | Alex, Brian, John, Maria, Zoe with correct pairings | Alex, Brian, John, Maria, Zoe with correct pairings | Match |
-| Five fictional records | Olivia, David, Emma, Lucas, Noah with different IDs and GPAs | David, Emma, Lucas, Noah, Olivia with correct pairings | David, Emma, Lucas, Noah, Olivia with correct pairings | Match |
-| Missing student.txt | student.txt temporarily renamed | Error message and program stops | Error message and program stops | Match |
-| Final assigned records | Original five records restored | Correct alphabetical order and aligned columns | Correct alphabetical order and aligned columns | Match |
+| Assigned five records | Alex 1023 3.8; Maria 1044 3.2; John 1001 3.9; Zoe 1066 2.7; Brian 1033 3.6 | Alex 1023 3.8; Brian 1033 3.6; John 1001 3.9; Maria 1044 3.2; Zoe 1066 2.7 | Alex 1023 3.8; Brian 1033 3.6; John 1001 3.9; Maria 1044 3.2; Zoe 1066 2.7 | Match |
+| Already sorted records | Alex 1023 3.8; Brian 1033 3.6; John 1001 3.9; Maria 1044 3.2; Zoe 1066 2.7 | Same five records in the same order | Same five records in the same order | Match |
+| Reverse-ordered records | Zoe 1066 2.7; Maria 1044 3.2; John 1001 3.9; Brian 1033 3.6; Alex 1023 3.8 | Alex 1023 3.8; Brian 1033 3.6; John 1001 3.9; Maria 1044 3.2; Zoe 1066 2.7 | Alex 1023 3.8; Brian 1033 3.6; John 1001 3.9; Maria 1044 3.2; Zoe 1066 2.7 | Match |
+| Five fictional records | Olivia 2001 3.5; David 2002 3.8; Emma 2003 3.2; Lucas 2004 3.9; Noah 2005 3.6 | David 2002 3.8; Emma 2003 3.2; Lucas 2004 3.9; Noah 2005 3.6; Olivia 2001 3.5 | David 2002 3.8; Emma 2003 3.2; Lucas 2004 3.9; Noah 2005 3.6; Olivia 2001 3.5 | Match |
+| Missing student.txt | student.txt temporarily renamed | Error message displayed and program stops | Error message displayed and program stops | Match |
+| Final assigned records | Original five assigned records restored | Alex 1023 3.8; Brian 1033 3.6; John 1001 3.9; Maria 1044 3.2; Zoe 1066 2.7 | Alex 1023 3.8; Brian 1033 3.6; John 1001 3.9; Maria 1044 3.2; Zoe 1066 2.7 | Match |
 
 ## Explaining my code
 
@@ -43,4 +43,4 @@ g++ -std=c++17 -Wall -Wextra sort_students.cpp -o sort_students
 #### to run
 ./sort_students
 
-# I restored the originally assigned five records in student.txt before my final upload and reran the program. The final sorted_student.txt contains the correct records and aligned columns.
+# I restored the originally assigned five records in student.txt before my final upload and ran the program again. The final sorted_student.txt contains the correct records and aligned columns.
