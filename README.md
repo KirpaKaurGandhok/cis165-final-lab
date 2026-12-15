@@ -6,32 +6,32 @@
 ## Initial Plans for Sorting Student Records Program
 
 ### sort_students.cpp
-I plan to make three separate arrays to store the names, IDs, and GPAs of the five students from the student.txt file. I will then use fstream to read all three fields from the file and store them in their corresponding arrays. I will use a bubble sort algorithm with nested loops to arrange the names in ascending alphabetical order. Whenever two names switch positions, I will also switch their corresponding IDs and GPAs to keep each record together. Finally, I will use fstream to write all the sorted records into a new file called sorted_student.txt and use setw to align the columns.
+I plan to use three arrays to store the names, IDs, and GPAs from student.txt. I will use fstream to read the records and bubble sort with nested loops to arrange the names alphabetically. Whenever names switch positions, I will also switch their IDs and GPAs. Finally, I will write the sorted records to sorted_student.txt using setw to align the columns.
 
 ## Testing the Program
 
 | Program and test | Values used | Expected results | Actual results | Match or correction |
 |---|---|---|---|---|
-| Assigned five records | Alex 1023 3.8; Maria 1044 3.2; John 1001 3.9; Zoe 1066 2.7; Brian 1033 3.6 | Alex 1023 3.8; Brian 1033 3.6; John 1001 3.9; Maria 1044 3.2; Zoe 1066 2.7 | Alex 1023 3.8; Brian 1033 3.6; John 1001 3.9; Maria 1044 3.2; Zoe 1066 2.7 | Match |
-| Already sorted records | Alex 1023 3.8; Brian 1033 3.6; John 1001 3.9; Maria 1044 3.2; Zoe 1066 2.7 | Same five records in the same order | Same five records in the same order | Match |
-| Reverse name order | Zoe 1066 2.7; Maria 1044 3.2; John 1001 3.9; Brian 1033 3.6; Alex 1023 3.8 | Alex 1023 3.8; Brian 1033 3.6; John 1001 3.9; Maria 1044 3.2; Zoe 1066 2.7 | Alex 1023 3.8; Brian 1033 3.6; John 1001 3.9; Maria 1044 3.2; Zoe 1066 2.7 | Match |
-| Five fictional records | Olivia 2001 3.5; David 2002 3.8; Emma 2003 3.2; Lucas 2004 3.9; Noah 2005 3.6 | David 2002 3.8; Emma 2003 3.2; Lucas 2004 3.9; Noah 2005 3.6; Olivia 2001 3.5 | David 2002 3.8; Emma 2003 3.2; Lucas 2004 3.9; Noah 2005 3.6; Olivia 2001 3.5 | Match |
-| Missing student.txt | Temporarily renamed student.txt | Display an error message and stop the program | Error message displayed and program stopped | Match |
-| Final assigned records | Original five assigned records restored | Alex 1023 3.8; Brian 1033 3.6; John 1001 3.9; Maria 1044 3.2; Zoe 1066 2.7 | Alex 1023 3.8; Brian 1033 3.6; John 1001 3.9; Maria 1044 3.2; Zoe 1066 2.7 | Match |
+| Assigned records | Original five assigned records | Alex, Brian, John, Maria, Zoe with correct IDs and GPAs | Alex, Brian, John, Maria, Zoe with correct IDs and GPAs | Match |
+| Already sorted records | Original records in alphabetical order | Same order and pairings | Same order and pairings | Match |
+| Reverse-ordered records | Original records in reverse order | Alex, Brian, John, Maria, Zoe with correct pairings | Alex, Brian, John, Maria, Zoe with correct pairings | Match |
+| Five fictional records | Olivia, David, Emma, Lucas, Noah with different IDs and GPAs | David, Emma, Lucas, Noah, Olivia with correct pairings | David, Emma, Lucas, Noah, Olivia with correct pairings | Match |
+| Missing student.txt | student.txt temporarily renamed | Error message and program stops | Error message and program stops | Match |
+| Final assigned records | Original five records restored | Correct alphabetical order and aligned columns | Correct alphabetical order and aligned columns | Match |
 
 ## Explaining my code
 
-### How do you read the three fields, and how do you keep each record together during sorting?
-The program uses fstream to read the name, ID, and GPA from student.txt. I store each field in three separate arrays called names, ids, and gpas. When a name changes position during sorting, I also switch its corresponding ID and GPA so that all three fields stay together.
+### How do you read the three fields and keep each record together?
+The program uses fstream to read the name, ID, and GPA into three separate arrays. Whenever a name moves during sorting, its ID and GPA move with it.
 
-### Name the sorting algorithm you used and trace one pass or insertion with the assigned records.
-I used the bubble sort algorithm to arrange the student names in ascending alphabetical order. During the first pass, the program compares neighboring names and switches them if they are in the wrong order. For example, Maria and John are compared, and since John comes before Maria alphabetically, their positions are switched. Their IDs and GPAs are also switched with them.
+### What sorting algorithm did you use?
+I used bubble sort, which compares neighboring names and switches them if they are not in alphabetical order. For example, John and Maria switch positions when they are compared.
 
-### How do you ensure an already sorted file and a reverse-ordered file both work?
-The program uses nested loops to compare the names and switch them whenever they are not in alphabetical order. If the records are already sorted, no switches are needed. If the records are in reverse alphabetical order, the program continues comparing and switching names until all records are in ascending alphabetical order.
+### How do you handle sorted and reverse-ordered files?
+The nested loops compare neighboring names and switch them when necessary. Already sorted names stay in the same order, while reverse-ordered names are rearranged alphabetically.
 
-### How do fstream, setw, your working directory, and the file-open checks affect the result?
-The program uses fstream to read the records from student.txt and write the sorted records into sorted_student.txt. I used setw to align the name, ID, and GPA columns. Both files need to be in the working directory so the program can find and access them. I also added file-open checks to display an error message if either file cannot be opened.
+### How do fstream, setw, working directories, and file checks affect the program?
+fstream reads student.txt and writes sorted_student.txt. I used setw with column widths of 15 for names and 8 for IDs and GPAs. Both files must be in the working directory. File-open checks display an error if either file cannot be opened.
 
 ## Compiling & Running the Program
 
@@ -43,4 +43,4 @@ g++ -std=c++17 -Wall -Wextra sort_students.cpp -o sort_students
 #### to run
 ./sort_students
 
-# I restored the originally assigned five records in student.txt before my final upload, and ran the program again. The generated sorted_student.txt contained all five records in the correct alphabetical order with their original IDs and GPAs.
+# I restored the originally assigned five records in student.txt before my final upload and reran the program. The final sorted_student.txt contains the correct records and aligned columns.
